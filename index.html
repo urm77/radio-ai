@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="CardioAI research platform for ECG signal processing and machine learning experiments.">
+  <title>CardioAI — ECG Intelligence Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="dark">
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">✚</span><span>Cardio<span>AI</span><small>ECG INTELLIGENCE LAB</small></span></a>
+    <div class="nav-caption">WORKSPACE</div>
+    <a class="nav-link active" href="#overview"><i>▦</i> Overview</a>
+    <a class="nav-link" href="#analyzer"><i>⌁</i> Signal analyzer</a>
+    <a class="nav-link" href="#results"><i>◈</i> Model results</a>
+    <div class="nav-caption nav-gap">RESEARCH</div>
+    <a class="nav-link" href="#methodology"><i>∑</i> Methodology</a>
+    <a class="nav-link" href="#dataset"><i>▤</i> Dataset</a>
+    <a class="nav-link" href="#about"><i>ⓘ</i> About</a>
+    <div class="sidebar-bottom"><span class="pulse"></span><div><b>Research environment</b><small id="backendState">Checking API…</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="kicker">BIOMEDICAL SIGNAL PROCESSING · MACHINE LEARNING</div><h1>ECG Intelligence Dashboard</h1></div>
+      <div class="top-actions"><span class="api-pill"><span class="pulse"></span><span id="apiLabel">CONNECTING</span></span><button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">☼</button></div>
+    </header>
+
+    <section class="hero" id="overview">
+      <div><div class="hero-label">WELCOME TO CARDIOAI <span>✦</span></div><h2>Understand the<br><em>language of the heart.</em></h2><p>An educational research platform combining ECG signal processing, mathematical analysis and machine learning.</p><div class="hero-buttons"><a class="btn primary" href="#analyzer">Explore signal analyzer <b>→</b></a><a class="btn secondary" href="#methodology">Explore methodology</a></div></div>
+      <div class="hero-visual"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="ecg-label"><span class="pulse"></span> ECG SIGNAL · SAMPLE</div><canvas id="heroCanvas"></canvas><div class="visual-footer"><span>LEAD II · ILLUSTRATIVE</span><span>360 Hz</span></div></div>
+    </section>
+
+    <section class="section-heading"><div><div class="kicker">AT A GLANCE</div><h3>Signal overview</h3></div><span class="subtle">Live values update after analysis</span></section>
+    <section class="metrics">
+      <article class="metric"><div class="metric-head">HEART RATE <span>♡</span></div><div class="metric-value" id="metricHr">— <small>BPM</small></div><div class="metric-foot">Estimated from detected R-peaks</div></article>
+      <article class="metric"><div class="metric-head">R-PEAKS <span>⌁</span></div><div class="metric-value" id="metricPeaks">—</div><div class="metric-foot">Detected in current signal window</div></article>
+      <article class="metric"><div class="metric-head">MEAN RR INTERVAL <span>◷</span></div><div class="metric-value" id="metricRr">— <small>ms</small></div><div class="metric-foot">Time between consecutive peaks</div></article>
+      <article class="metric"><div class="metric-head">MODEL STATUS <span>✧</span></div><div class="metric-value metric-status" id="metricModel">Checking</div><div class="metric-foot" id="metricModelFoot">Waiting for backend response</div></article>
+    </section>
+
+    <section class="panel analyzer" id="analyzer">
+      <div class="panel-title"><div><div class="kicker">INTERACTIVE WORKSPACE</div><h3>ECG signal analyzer</h3><p>Load a CSV signal or explore the built-in illustrative waveform.</p></div><div class="tag">SIGNAL VIEWER</div></div>
+      <div class="chart-toolbar"><div class="legend"><span></span> ECG amplitude</div><div class="chart-controls"><label>Sampling rate <input type="number" id="samplingRate" value="360" min="50" max="2000"> <small>Hz</small></label><button class="btn small secondary" id="resetSample">↺ Sample signal</button></div></div>
+      <div class="chart-box"><canvas id="signalCanvas" aria-label="ECG signal plot"></canvas><div class="chart-axis"><span>TIME →</span><span>AMPLITUDE (ARBITRARY UNITS)</span></div></div>
+      <div class="upload-row"><label class="upload-box" for="csvInput"><span class="upload-symbol">⇧</span><span><b>Upload ECG CSV</b><small>One numeric sample per row; first column is used</small></span><input type="file" id="csvInput" accept=".csv,text/csv"></label><div class="upload-file" id="fileStatus">Using built-in illustrative sample</div><button class="btn primary" id="analyzeBtn">Analyze signal <b>→</b></button></div>
+      <div class="notice"><b>Research note:</b> The browser preview uses a simple peak-detection heuristic. It is not a clinically validated rhythm classifier.</div>
+    </section>
+
+    <section class="two-col">
+      <article class="panel" id="results"><div class="panel-title"><div><div class="kicker">AUTOMATED SUMMARY</div><h3>Analysis results</h3></div><span class="spark">✧</span></div>
+        <div class="result-banner" id="resultBanner"><span class="result-icon">⌁</span><div><b>Ready for analysis</b><small>Load a signal and run the analysis.</small></div></div>
+        <div class="result-row"><span>Estimated heart rate</span><b id="resHr">—</b></div><div class="result-row"><span>Mean RR interval</span><b id="resRr">—</b></div><div class="result-row"><span>RR standard deviation</span><b id="resSd">—</b></div><div class="result-row"><span>AI classification</span><b id="resClass">Not available</b></div>
+        <p class="small-muted" id="modelExplanation">AI classification becomes available after the Python model is trained and the API is connected.</p>
+      </article>
+      <article class="panel"><div class="panel-title"><div><div class="kicker">HOW IT WORKS</div><h3>Analysis pipeline</h3></div><span class="spark">⌘</span></div>
+        <div class="pipeline"><div class="pipeline-step"><span>01</span><div><b>Signal acquisition</b><small>Read ECG samples and sampling frequency.</small></div></div><div class="pipeline-step"><span>02</span><div><b>Pre-processing</b><small>Filtering and signal normalization.</small></div></div><div class="pipeline-step"><span>03</span><div><b>Feature extraction</b><small>RR intervals and beat morphology features.</small></div></div><div class="pipeline-step"><span>04</span><div><b>ML classification</b><small>Predict selected beat categories with a trained model.</small></div></div></div>
+      </article>
+    </section>
+
+    <section class="panel research-panel" id="methodology"><div class="kicker">SCIENTIFIC FOUNDATION</div><h3>Where physics meets intelligent healthcare.</h3><p>CardioAI explores the electrical activity of the heart as a time-varying signal. Digital signal processing transforms raw measurements into features that can be studied statistically and used in supervised learning experiments.</p><div class="concept-grid"><div><span>∿</span><b>Signal processing</b><small>Filtering, sampling and noise reduction.</small></div><div><span>∫</span><b>Mathematics</b><small>Time intervals, statistics and transforms.</small></div><div><span>⌁</span><b>Machine learning</b><small>Feature-based classification and evaluation.</small></div><div><span>♡</span><b>Biomedical physics</b><small>Electrical activity and cardiac waveforms.</small></div></div></section>
+
+    <section class="two-col">
+      <article class="panel" id="dataset"><div class="kicker">OPEN RESEARCH DATA</div><h3>MIT-BIH Arrhythmia Database</h3><p class="body-copy">A widely used annotated ECG database available through PhysioNet. The training workflow in this repository uses WFDB to retrieve records and annotations.</p><a class="text-link" href="https://physionet.org/content/mitdb/1.0.0/" target="_blank" rel="noopener">Explore dataset on PhysioNet ↗</a><div class="dataset-facts"><span><b>48</b><small>Half-hour recordings</small></span><span><b>360 Hz</b><small>Sampling frequency</small></span><span><b>2</b><small>ECG channels per record</small></span></div></article>
+      <article class="panel" id="about"><div class="kicker">ABOUT THE PROJECT</div><h3>CardioAI Research Lab</h3><p class="body-copy">An educational prototype at the intersection of physics, mathematics, biomedical signal processing and artificial intelligence.</p><div class="chips"><span>Python</span><span>FastAPI</span><span>NumPy</span><span>SciPy</span><span>Scikit-learn</span><span>JavaScript</span></div><div class="disclaimer"><b>Medical disclaimer</b><br>This platform is for education and research only. It is not a medical device, does not provide diagnoses, and must not be used to make healthcare decisions.</div></article>
+    </section>
+    <footer><span>© 2026 CardioAI · Student research prototype</span><span>Built for learning, transparency and reproducibility.</span></footer>
+  </main>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
