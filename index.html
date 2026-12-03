@@ -50,6 +50,10 @@
       <div class="notice"><b>Research note:</b> The browser preview uses a simple peak-detection heuristic. It is not a clinically validated rhythm classifier.</div>
     </section>
 
+    <section class="panel" id="processing"><div class="panel-title"><div><div class="kicker">SIGNAL PROCESSING</div><h3>Filtered signal &amp; frequency spectrum</h3></div><span class="spark">∿</span></div><p class="small-muted">A moving-average high-pass filter removes baseline wander and a short smoothing filter reduces noise. Purple dots mark detected R-peaks. The Fourier transform shows the signal's frequencies: the first strong peak is the heart-rate frequency, followed by its harmonics.</p><div class="chart-box"><canvas id="filteredCanvas"></canvas><div class="chart-axis"><span>FILTERED ECG</span><span>R-PEAKS MARKED</span></div></div><div class="chart-box" style="margin-top:14px"><canvas id="spectrumCanvas"></canvas><div class="chart-axis"><span>0 → 40 Hz</span><span id="specNote">FOURIER SPECTRUM</span></div></div></section>
+
+    <section class="panel" id="metrics"><div class="panel-title"><div><div class="kicker">MODEL EVALUATION</div><h3>Precision, recall &amp; F1-score</h3></div><span class="spark">◈</span></div><div id="metricsBody" class="small-muted">Loading…</div></section>
+
     <section class="two-col">
       <article class="panel" id="results"><div class="panel-title"><div><div class="kicker">AUTOMATED SUMMARY</div><h3>Analysis results</h3></div><span class="spark">✧</span></div>
         <div class="result-banner" id="resultBanner"><span class="result-icon">⌁</span><div><b>Ready for analysis</b><small>Load a signal and run the analysis.</small></div></div>
@@ -71,5 +75,7 @@
   </main>
 </div>
 <script src="config.js"></script>
+<script src="ai.js"></script>
 <script src="app.js"></script>
+<script src="bot.js"></script>
 </body></html>
