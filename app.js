@@ -85,6 +85,7 @@ async function callBackend(fs){
     const summaryResponse=await fetch(`${API_BASE}/api/analyze`,{method:"POST",headers:{"Content-Type":"application/json"},body});
     if(summaryResponse.ok){
       const summary=await summaryResponse.json();
+      filtNow=summary.filtered_samples;peaksNow=summary.r_peaks;drawAll();
       $("metricPeaks").textContent=summary.r_peak_count;
       $("metricHr").innerHTML=summary.estimated_heart_rate_bpm?`${Math.round(summary.estimated_heart_rate_bpm)} <small>BPM</small>`:"—";
       $("metricRr").innerHTML=summary.mean_rr_ms?`${Math.round(summary.mean_rr_ms)} <small>ms</small>`:"—";
