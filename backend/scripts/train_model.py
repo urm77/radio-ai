@@ -35,8 +35,9 @@ GROUPS = {
     "S": {"A", "a", "J", "S"},
     "V": {"V", "E"},
     "F": {"F"},
+    "Q": {"Q", "/", "f"},
 }
-CLASSES = ["N", "S", "V", "F"]
+CLASSES = ["N", "S", "V", "F", "Q"]
 WINDOW_SECONDS = 0.25
 TARGET_POINTS = 181
 
