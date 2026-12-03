@@ -185,7 +185,7 @@ def predict_beats(payload: SignalRequest) -> dict[str, Any]:
         probabilities = _model.predict_proba(np.asarray(features))
         classes = list(_model.classes_)
         predictions = []
-        for peak, probs in zip(peaks, probabilities):
+        for peak, probs in zip(valid_peaks, probabilities):
             best = int(np.argmax(probs))
             predictions.append({
                 "sample_index": int(peak),
@@ -197,23 +197,30 @@ def predict_beats(payload: SignalRequest) -> dict[str, Any]:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
-def extract_beat_features(signal: np.ndarray, peaks: list[int], fs: float) -> list[list[float]]:
-    """Simple, reproducible morphology + RR features for the baseline classifier."""
+def extract_beat_features(signal: np.ndarray, peaks: list[int], fs: float) -> tuple[list[list[float]], list[int]]:
+    """Match the training script's 181-point normalized morphology + RR features."""
     radius = int(round(0.25 * fs))
     if radius < 4:
-        return []
+        return [], []
     rr = np.diff(peaks) / fs if len(peaks) > 1 else np.array([])
     out: list[list[float]] = []
+    valid_peaks: list[int] = []
     for index, peak in enumerate(peaks):
-        left, right = peak - radius, peak + radius
-        if left < 0 or right >= signal.size:
+        left, right = peak - radius, peak + radius + 1
+        if left < 0 or right > signal.size:
             continue
-        beat = signal[left:right + 1]
-        mean, std = float(np.mean(beat)), float(np.std(beat))
-        if std < 1e-9:
+        segment = signal[left:right]
+        segment = np.interp(
+            np.linspace(0.0, 1.0, 181),
+            np.linspace(0.0, 1.0, segment.size),
+            segment,
+        )
+        scale = float(np.std(segment))
+        if scale < 1e-9:
             continue
-        morphology = ((beat - mean) / std)[::3]
-        prev_rr = float(rr[index - 1]) if index > 0 and index - 1 < len(rr) else float(np.median(rr)) if len(rr) else 0.8
+        segment = (segment - float(np.mean(segment))) / scale
+        previous_rr = float(rr[index - 1]) if index > 0 else float(np.median(rr)) if len(rr) else 0.8
         next_rr = float(rr[index]) if index < len(rr) else float(np.median(rr)) if len(rr) else 0.8
-        out.append([*morphology.tolist(), prev_rr, next_rr, float(np.max(beat)), float(np.min(beat))])
-    return out
+        out.append([*segment.tolist(), previous_rr, next_rr])
+        valid_peaks.append(int(peak))
+    return out, valid_peaks
