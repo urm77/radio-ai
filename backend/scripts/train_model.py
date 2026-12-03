@@ -11,7 +11,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 import wfdb
-from sklearn.ensemble import RandomForestClassifier
+from scipy.signal import butter, sosfiltfilt\nfrom sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
